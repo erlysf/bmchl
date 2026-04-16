@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table</title>
+    
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+h2 {
+    text-align: center;
+}
+
+/* SEARCH BOX */
+#searchInput {
+    display: block;
+    margin: 20px auto;
+    padding: 10px;
+    width: 50%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* TABLE */
+table {
+    margin: auto;
+    border-collapse: collapse;
+    width: 60%;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #3498db;
+    color: white;
+    cursor: pointer;
+}
+
+tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+tr:hover {
+    background: #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<h2>ANGGOTA BMCHL</h2>
+
+<input type="text" id="searchInput" placeholder="Cari nama..." onkeyup="searchTable()">
+
+<script>
+// SEARCH
+function searchTable() {
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toLowerCase();
+    let table = document.getElementById("myTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let td = tr[i].getElementsByTagName("td")[0];
+        if (td) {
+            let txt = td.textContent || td.innerText;
+            tr[i].style.display = txt.toLowerCase().includes(filter) ? "" : "none";
+        }
+    }
+}
+
+// SORT
+function sortTable(n) {
+    let table = document.getElementById("myTable");
+    let rows = Array.from(table.rows).slice(1);
+    let asc = table.getAttribute("data-sort") !== "asc";
+
+    rows.sort((a, b) => {
+        let x = a.cells[n].innerText;
+        let y = b.cells[n].innerText;
+
+        return asc ? x.localeCompare(y, undefined, {numeric: true}) 
+                   : y.localeCompare(x, undefined, {numeric: true});
+    });
+
+    table.setAttribute("data-sort", asc ? "asc" : "desc");
+
+    rows.forEach(row => table.appendChild(row));
+}
+</script>
+</head>
+<body>
+    
+</body>
+</html>
+
+<h2>BMCHL</h2>
+
+<table border="1">
+    <tr>
+        <th>Nama</th>
+        <th>Umur</th>
+    </tr>
+    <tr>
+        <td>Angga</td>
+        <td>19</td>
+    </tr>
+    <tr>
+        <td>Galang</td>
+        <td>19</td>
+    </tr>
+    <tr>
+        <td>Iyung</td>
+        <td>19</td>
+    </tr>
+    <tr>
+        <td>Bones</td>
+        <td>19</td>
+    </tr>
+    <tr>
+        <td>Tio</td>
+        <td>19</td>
+    </tr>
+    <tr>
+        <td>Miji</td>
+        <td>19</td>
+    </tr>
+    <tr>
+        <td>Sultan</td>
+        <td>19</td>
+    </tr>
+    <tr>
+        <td>Abi</td>
+        <td>19</td>
+    </tr>
+    <tr>
+        <td>Beryl</td>
+        <td>19</td>
+    </tr>
+</table>
+
+<script>
+// SEARCH
+function searchTable() {
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toLowerCase();
+    let table = document.getElementById("myTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let td = tr[i].getElementsByTagName("td")[0];
+        if (td) {
+            let txt = td.textContent || td.innerText;
+            tr[i].style.display = txt.toLowerCase().includes(filter) ? "" : "none";
+        }
+    }
+}
+
+// SORT
+function sortTable(n) {
+    let table = document.getElementById("myTable");
+    let rows = Array.from(table.rows).slice(1);
+    let asc = table.getAttribute("data-sort") !== "asc";
+
+    rows.sort((a, b) => {
+        let x = a.cells[n].innerText;
+        let y = b.cells[n].innerText;
+
+        return asc ? x.localeCompare(y, undefined, {numeric: true}) 
+                   : y.localeCompare(x, undefined, {numeric: true});
+    });
+
+    table.setAttribute("data-sort", asc ? "asc" : "desc");
+
+    rows.forEach(row => table.appendChild(row));
+}
+</script>
+
+</body>
+</html>
